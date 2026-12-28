@@ -62,6 +62,12 @@ body.dragging,body.dragging #board button{cursor:grabbing}
 .rule{background:#fbe8d3;border-radius:12px;padding:4px 2px;margin-top:6px}
 .rule p{font-size:15px}.rule div{display:flex;align-items:center;justify-content:center;gap:4px}.rule img{width:56px;height:56px;object-fit:contain}
 .rule b{display:block;font-size:25px;line-height:28px}.rule small{display:block;font-size:12px;font-weight:500}
+.port #game{flex-wrap:wrap;align-content:center;align-items:flex-start;gap:12px}
+.port #game .mid{order:-1;width:100%}.port #board{grid-template-columns:repeat(9,73px);grid-auto-rows:73px}
+.port #game .col,.port #game .col:first-child{width:320px}
+.port #menu .row{flex-wrap:wrap}.port #menu .card{zoom:1.2;max-width:580px;text-align:center}
+.port table{min-width:0}
+html{overflow:hidden}#stage{position:fixed!important}
 </style></head><body>
 <main id="stage">
 <section class="screen" id="menu"><div class="card">
@@ -179,7 +185,7 @@ $('#rank').onclick=()=>showBoard(30,'Bảng xếp hạng');
 $('#board').addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.key==='Escape')pause()});
 $('#name').value=get('bg2_name','');$('#name').oninput=e=>set('bg2_name',e.target.value);
-function fit(){$('#stage').style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1280,innerHeight/720)})`}
+function fit(){const st=$('#stage'),p=innerHeight>innerWidth,w=p?720:1280,h=p?1280:720;st.classList.toggle('port',p);st.style.width=w+'px';st.style.height=h+'px';st.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/w,innerHeight/h)})`}
 addEventListener('resize',fit);fit();theme(get('bg2_theme',0));drawSound();menu();
 </script><script>
 window.STAR_CFG = {score:'#endTitle',marks:[100,250],re:/Hết giờ\D*(\d[\d.,]*)/};
