@@ -70,6 +70,7 @@ body.dragging,body.dragging #board button{cursor:grabbing}
 html{overflow:hidden}#stage{position:fixed!important}
 </style></head><body>
 <main id="stage">
+<script>/* canh vừa màn ngay từ khung hình đầu, hiện khi tải xong */(function(){var p=innerHeight>innerWidth,w=p?720:1280,h=p?1280:720,s=Math.min(innerWidth/w,innerHeight/h),st=document.getElementById('stage');st.classList.toggle('port',p);st.style.width=w+'px';st.style.height=h+'px';st.style.transform='translate(-50%,-50%) scale('+s+')';st.style.visibility='hidden';addEventListener('DOMContentLoaded',function(){st.style.visibility=''})})()</script>
 <section class="screen" id="menu"><div class="card">
  <h1>Ghép Món Ăn</h1>
  <p>Kéo 2 món giống nhau vào nhau để ghép lên cấp.</p>
